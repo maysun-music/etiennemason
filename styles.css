@@ -820,3 +820,186 @@ h1 {
   pointer-events: none;
   z-index: 9999;
 }
+
+/* ---------------------
+PORTFOLIO STYLES
+-----------------------*/
+/* --------------------------------------------------
+   PORTFOLIO
+-------------------------------------------------- */
+
+.portfolio-page {
+  --portfolio-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+  --portfolio-gap: 40px;
+
+  width: 100%;
+  max-width: 1280px;
+
+  margin: 0 auto;
+  padding: 24px 40px 80px;
+}
+
+/* Navigation */
+
+.portfolio-nav {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-bottom: 32px;
+}
+
+.portfolio-nav a {
+  color: inherit;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.portfolio-nav a:hover {
+  text-decoration: underline;
+}
+
+/* Heading */
+
+.portfolio-heading {
+  display: grid;
+  grid-template-columns: var(--portfolio-columns);
+  align-items: baseline;
+  gap: var(--portfolio-gap);
+}
+
+.portfolio-page h1,
+.portfolio-heading h2 {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.portfolio-page h1 {
+  text-align: left;
+}
+
+.portfolio-heading h2 {
+  text-align: right;
+}
+
+/* Case study */
+
+.case-study {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #000;
+}
+
+.case-study-header {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  align-items: start;
+}
+
+.case-study-header h3 {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin: 0 0 16px;
+}
+
+.case-study-header p,
+.case-study-header ul {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.case-study-header ul {
+  padding-left: 16px;
+}
+
+.case-study-header p+ul {
+  margin-top: 6px;
+}
+
+.case-study-header li::marker {
+  font-size: 0.7em;
+}
+
+/* Diagrams */
+
+.case-study-visuals {
+  display: grid;
+  grid-template-columns: var(--portfolio-columns);
+  align-items: start;
+  gap: var(--portfolio-gap);
+
+  margin-top: 90px;
+}
+
+.case-study-visuals figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin: 0;
+  min-width: 0;
+}
+
+.case-study-visuals img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Spatial plan */
+
+.case-study-visuals figure:nth-child(1) img {
+  max-width: 320px;
+}
+
+/* Signal flow */
+
+.case-study-visuals figure:nth-child(2) img {
+  max-width: 600px;
+}
+
+/* Captions above diagrams */
+
+.case-study-visuals figcaption {
+  order: -1;
+  margin-bottom: 16px;
+
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Mobile */
+
+@media (max-width: 900px) {
+
+  .portfolio-page {
+    --portfolio-columns: minmax(0, 1fr);
+    --portfolio-gap: 20px;
+
+    padding: 24px 24px 60px;
+  }
+
+  .portfolio-heading {
+    gap: 12px;
+  }
+
+  .portfolio-page h1 {
+    font-size: 22px;
+  }
+
+  .portfolio-heading h2 {
+    font-size: 28px;
+  }
+
+  .case-study-visuals {
+    margin-top: 48px;
+    gap: 48px;
+  }
+}
