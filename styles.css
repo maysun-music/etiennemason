@@ -828,40 +828,62 @@ PORTFOLIO STYLES
    PORTFOLIO
 -------------------------------------------------- */
 
+html.portfolio-document {
+  scroll-behavior: smooth;
+}
+
 .portfolio-page {
   --portfolio-columns: minmax(0, 1fr) minmax(0, 1.85fr);
   --portfolio-gap: 40px;
+  --portfolio-gutter: 40px;
+  --portfolio-toolbar-height: 74px;
 
   width: 100%;
-  max-width: 1280px;
-
   margin: 0 auto;
-  padding: 24px 40px 80px;
+  padding: 0 0 80px;
 }
 
-/* Navigation */
+.portfolio-toolbar-inner,
+.case-study-content {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: var(--portfolio-gutter);
+}
 
-.portfolio-nav {
+/* Sticky navigation */
+
+.portfolio-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #a2bff2;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+.portfolio-toolbar-inner {
+  padding-top: 16px;
+  padding-bottom: 13px;
+}
+
+.portfolio-heading {
   display: flex;
-  justify-content: flex-end;
-
-  margin-bottom: 32px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
 }
 
 .portfolio-nav a {
   color: inherit;
   font-size: 13px;
+  white-space: nowrap;
   text-decoration: none;
 }
 
-.portfolio-nav a:hover {
+.portfolio-nav a:hover,
+.portfolio-nav a:focus-visible {
   text-decoration: underline;
-}
-
-/* Heading */
-
-.portfolio-heading {
-  margin-bottom: 24px;
 }
 
 .portfolio-page h1,
@@ -882,9 +904,11 @@ PORTFOLIO STYLES
 
 .portfolio-index {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 0 0 36px;
+  gap: 22px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  margin: 0;
+  padding: 0 0 3px;
   font-size: 13px;
 }
 
@@ -893,27 +917,43 @@ PORTFOLIO STYLES
 }
 
 .portfolio-index a {
+  flex: 0 0 auto;
   color: inherit;
   text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
 }
 
 .portfolio-index a:hover,
-.portfolio-index a:focus-visible {
-  text-decoration: underline;
+.portfolio-index a:focus-visible,
+.portfolio-index a[aria-current="location"] {
+  border-bottom-color: currentColor;
 }
 
-#portfolio-status {
+#portfolio-status,
+.portfolio-page noscript p {
+  width: calc(100% - 2 * var(--portfolio-gutter));
+  max-width: calc(1280px - 2 * var(--portfolio-gutter));
+  margin: 24px auto;
   font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.portfolio-document {
+    scroll-behavior: auto;
+  }
 }
 
 /* Case study */
 
 .case-study {
-  scroll-margin-top: 24px;
+  padding: 36px 0 54px;
+  scroll-margin-top: var(--portfolio-toolbar-height);
 }
 
-.case-study + .case-study {
-  margin-top: 80px;
+.case-study:nth-child(even) {
+  background: #97b4e8;
 }
 
 .case-study-title {
@@ -1027,7 +1067,9 @@ PORTFOLIO STYLES
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 12px 24px;
-  margin-top: 64px;
+  width: calc(100% - 2 * var(--portfolio-gutter));
+  max-width: calc(1280px - 2 * var(--portfolio-gutter));
+  margin: 24px auto 0;
   padding-top: 12px;
   border-top: 1px solid #000;
   font-size: 13px;
@@ -1051,11 +1093,17 @@ PORTFOLIO STYLES
     --portfolio-columns: minmax(0, 1fr);
     --portfolio-gap: 20px;
 
-    padding: 24px 24px 60px;
+    --portfolio-gutter: 24px;
+    padding: 0 0 60px;
+  }
+
+  .portfolio-toolbar-inner {
+    padding-top: 12px;
+    padding-bottom: 9px;
   }
 
   .portfolio-heading {
-    margin-bottom: 24px;
+    margin-bottom: 8px;
   }
 
   .portfolio-page h1 {
@@ -1063,12 +1111,11 @@ PORTFOLIO STYLES
   }
 
   .portfolio-index {
-    gap: 10px 16px;
-    margin-bottom: 28px;
+    gap: 18px;
   }
 
-  .case-study + .case-study {
-    margin-top: 64px;
+  .case-study {
+    padding: 30px 0 44px;
   }
 
   .case-study-title {

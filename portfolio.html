@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="portfolio-document">
 
 <head>
     <meta charset="UTF-8">
@@ -25,15 +25,17 @@
 
     <main class="portfolio-page">
 
-        <nav class="portfolio-nav">
-            <a href="index.html">ETIENNE MASON</a>
-        </nav>
-
-        <div class="portfolio-heading">
-            <h1>PORTFOLIO</h1>
+        <div class="portfolio-toolbar">
+            <div class="portfolio-toolbar-inner">
+                <div class="portfolio-heading">
+                    <h1>PORTFOLIO</h1>
+                    <nav class="portfolio-nav" aria-label="Main navigation">
+                        <a href="index.html">ETIENNE MASON</a>
+                    </nav>
+                </div>
+                <nav id="portfolio-index" class="portfolio-index" aria-label="Case studies" hidden></nav>
+            </div>
         </div>
-
-        <nav id="portfolio-index" class="portfolio-index" aria-label="Case studies" hidden></nav>
         <div id="portfolio-cases" aria-busy="true"></div>
         <p id="portfolio-status" role="status">Loading portfolio…</p>
         <noscript><p>JavaScript is required to view the case studies.</p></noscript>
@@ -49,6 +51,59 @@
         const caseList = document.getElementById("portfolio-cases");
         const caseIndex = document.getElementById("portfolio-index");
         const status = document.getElementById("portfolio-status");
+        const toolbar = document.querySelector(".portfolio-toolbar");
+        const portfolioPage = document.querySelector(".portfolio-page");
+        let caseSections = [];
+        let caseLinks = [];
+        let scrollFrame = 0;
+        let currentCase = "";
+
+        function updateToolbarHeight() {
+            portfolioPage.style.setProperty("--portfolio-toolbar-height", toolbar.offsetHeight + "px");
+        }
+
+        function updateCurrentCase() {
+            scrollFrame = 0;
+            if (!caseSections.length) return;
+            const marker = toolbar.getBoundingClientRect().bottom + 16;
+            let active = caseSections[0];
+            for (const section of caseSections) {
+                if (section.getBoundingClientRect().top <= marker) active = section;
+                else break;
+            }
+            if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2) {
+                active = caseSections[caseSections.length - 1];
+            }
+            if (active.id === currentCase) return;
+            currentCase = active.id;
+            for (const link of caseLinks) {
+                if (link.dataset.caseId === currentCase) {
+                    link.setAttribute("aria-current", "location");
+                    const bounds = link.getBoundingClientRect();
+                    const viewport = caseIndex.getBoundingClientRect();
+                    if (bounds.left < viewport.left) caseIndex.scrollLeft += bounds.left - viewport.left;
+                    else if (bounds.right > viewport.right) caseIndex.scrollLeft += bounds.right - viewport.right;
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            }
+        }
+
+        function scheduleCaseUpdate() {
+            if (!scrollFrame) scrollFrame = requestAnimationFrame(updateCurrentCase);
+        }
+
+        window.addEventListener("scroll", scheduleCaseUpdate, { passive: true });
+        window.addEventListener("resize", () => {
+            updateToolbarHeight();
+            scheduleCaseUpdate();
+        });
+        if ("ResizeObserver" in window) {
+            new ResizeObserver(() => {
+                updateToolbarHeight();
+                scheduleCaseUpdate();
+            }).observe(toolbar);
+        }
 
         function element(tag, className, text) {
             const node = document.createElement(tag);
@@ -72,6 +127,8 @@
         function renderCase(item) {
             const article = element("article", "case-study");
             article.id = item.id;
+            const content = element("div", "case-study-content");
+            article.append(content);
             const title = element("header", "case-study-title");
             title.append(element("h2", "", item.title));
             if (item.date) {
@@ -79,7 +136,7 @@
                 time.dateTime = item.date;
                 title.append(time);
             }
-            article.append(title);
+            content.append(title);
 
             const sections = element("div", "case-study-header");
             for (const [key, label] of [["goal", "GOAL"], ["process", "PROCESS"], ["outcome", "OUTCOME"]]) {
@@ -88,7 +145,7 @@
                 section.append(element("h3", "", label), element("p", "", item[key]));
                 sections.append(section);
             }
-            if (sections.childElementCount) article.append(sections);
+            if (sections.childElementCount) content.append(sections);
 
             if (Array.isArray(item.diagrams) && item.diagrams.length) {
                 const visuals = element("div", "case-study-visuals");
@@ -107,7 +164,7 @@
                     if (diagram.caption) figure.append(element("figcaption", "", diagram.caption));
                     visuals.append(figure);
                 }
-                article.append(visuals);
+                content.append(visuals);
             }
             return article;
         }
@@ -128,17 +185,25 @@
                     cases.append(renderCase(item));
                     const link = element("a", "", item.title);
                     link.href = "#" + encodeURIComponent(item.id);
+                    link.dataset.caseId = item.id;
                     index.append(link);
                 }
                 caseList.replaceChildren(cases);
                 caseIndex.replaceChildren(index);
                 caseIndex.hidden = ids.size < 2;
+                caseSections = [...caseList.querySelectorAll(".case-study")];
+                caseLinks = [...caseIndex.querySelectorAll("a")];
+                updateToolbarHeight();
+                scheduleCaseUpdate();
                 status.hidden = ids.size > 0;
                 if (!ids.size) status.textContent = "No case studies available.";
                 if (location.hash) {
                     let id = location.hash.slice(1);
                     try { id = decodeURIComponent(id); } catch {}
-                    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+                    requestAnimationFrame(() => {
+                        document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+                        scheduleCaseUpdate();
+                    });
                 }
             })
             .catch(error => {

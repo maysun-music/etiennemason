@@ -25,7 +25,7 @@
   },
   {
     "id": "technical-operations",
-    "title": "Hybrid AV Operations & Documentation",
+    "title": "AV Runbook Rewrite",
     "date": "2026-11",
     "goal": "Update an outdated AV runbook to reflect the existing infrastructure and current operating procedures.",
     "process": "I inventoried the equipment, verified signal routing, created technical diagrams and standardized operating procedures across audio, video, livestreaming and in-house systems. I expanded the instructions to include system testing, troubleshooting and teardown.",
@@ -45,7 +45,7 @@
   },
   {
     "id": "av-systems-optimization",
-    "title": "Office Audio System Optimization",
+    "title": "Office Presentation Space Optimization",
     "date": "2026-11",
     "goal": "Optimize sound coverage, address feedback issues and establish a reliable audio system using the equipment already available on site.",
     "process": "I inventoried and documented the existing equipment, designed the signal routing and configured the system for distributed mono playback. I developed a technical cheat sheet, dedicated audio operating instructions and recallable mixer templates for wireless control.",
