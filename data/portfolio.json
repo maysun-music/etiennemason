@@ -27,17 +27,28 @@
     "id": "technical-operations",
     "title": "Hybrid AV Operations & Documentation",
     "date": "2026-11",
-    "goal": "Establish a repeatable workflow for a single AV operator managing in-room audio, hearing assistance, video switching, livestreaming and two-way remote participation.",
-    "process": "I documented the existing signal paths and consolidated system setup, testing, live operation and teardown into an illustrated runbook. The documentation distinguishes the audio mixes for the room, remote participants and hearing assistance, as well as the separate computers used for hosting and monitoring.",
-    "outcome": "A technical runbook covering the complete event workflow, with signal-flow diagrams, equipment references, operating procedures and troubleshooting guidance for AV engineers.",
-    "diagrams": []
+    "goal": "Update an outdated AV runbook to reflect the existing infrastructure and current operating procedures.",
+    "process": "I inventoried the equipment, verified signal routing, created technical diagrams and standardized operating procedures across audio, video, livestreaming and in-house systems. I expanded the instructions to include system testing, troubleshooting and teardown.",
+    "outcome": "An 18-page illustrated technical runbook providing a comprehensive reference for a single AV operator.",
+    "diagrams": [
+      {
+        "src": "assets/portfolio/diagrams/s_floor-plan.svg",
+        "caption": "Spatial Plan",
+        "alt": "Spatial plan showing attendee areas, microphone positions, AV station and display"
+      },
+      {
+        "src": "assets/portfolio/diagrams/s_runbook.svg",
+        "caption": "Runbook Contents",
+        "alt": "Selected table of contents from the 18-page technical AV runbook"
+      }
+    ]
   },
   {
     "id": "av-systems-optimization",
-    "title": "Office Presentation Audio Optimization",
+    "title": "Office Audio System Optimization",
     "date": "2026-11",
     "goal": "Optimize sound coverage, address feedback issues and establish a reliable audio system using the equipment already available on site.",
-    "process": "I inventoried and documented existing equipment, designed the signal routing and configured the system for distributed playback. I developed a technical cheat sheet, dedicated audio operating instructions and recallable mixer templates for wireless control.",
+    "process": "I inventoried and documented the existing equipment, designed the signal routing and configured the system for distributed mono playback. I developed a technical cheat sheet, dedicated audio operating instructions and recallable mixer templates for wireless control.",
     "outcome": "A unified four-speaker system supporting presentations and music playback, with documented routing, reference levels, recall procedures and operating guidelines for repeated use.",
     "diagrams": [
       {
