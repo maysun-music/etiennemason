@@ -7,6 +7,15 @@
 
     <title>Portfolio | Etienne Mason</title>
     <link rel="icon" href="favicon.ico">
+    <link rel="canonical" href="https://etiennemason.com/portfolio.html">
+    <meta name="theme-color" content="#a2bff2">
+    <meta name="description" content="Selected live audio engineering, technical consulting and audio system integration projects by Etienne Mason, Brooklyn, NY.">
+    <meta property="og:title" content="Portfolio | Etienne Mason">
+    <meta property="og:description" content="Selected live audio engineering, technical consulting and audio system integration projects by Etienne Mason, Brooklyn, NY.">
+    <meta property="og:image" content="https://etiennemason.com/og.png">
+    <meta property="og:url" content="https://etiennemason.com/portfolio.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -22,66 +31,123 @@
 
         <div class="portfolio-heading">
             <h1>PORTFOLIO</h1>
-            <h2>Product Launch & Staff Party - 12/09/2026</h2>
         </div>
-        <article class="case-study">
 
-            <div class="case-study-header">
+        <nav id="portfolio-index" class="portfolio-index" aria-label="Case studies" hidden></nav>
+        <div id="portfolio-cases" aria-busy="true"></div>
+        <p id="portfolio-status" role="status">Loading portfolio…</p>
+        <noscript><p>JavaScript is required to view the case studies.</p></noscript>
 
-                <div class="case-study-description">
-                    <h3>DESCRIPTION</h3>
-                    <p>
-                        Audio system design and integration for a corporate holiday
-                        event held across two rooms, supporting presentations, product launch,
-                        slide playback, live DJ, background music and multitrack
-                        recording.
-                    </p>
-                </div>
-
-                <div class="case-study-scope">
-                    <h3>SCOPE OF WORK</h3>
-                    <ul>
-                        <li>Site visit and infrastructure assessment</li>
-                        <li>Technical consultation</li>
-                        <li>Equipment and layout recommendations</li>
-                        <li>Safe cable routing</li>
-                        <li>System setup and operation</li>
-                    </ul>
-                </div>
-
-                <div class="case-study-deliverables">
-                    <h3>DELIVERABLES</h3>
-                    <p>Audio tracks (48 kHz, 24-bit WAV):</p>
-                    <ul>
-                        <li>Presenter handheld microphone</li>
-                        <li>Presenter lavalier microphone</li>
-                        <li>Presentation computer audio</li>
-                        <li>Stereo room ambience</li>
-                        <li>DJ audio</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="case-study-visuals">
-
-                <figure>
-                    <img src="assets/portfolio/01-multi-room-audio/spatial-plan.svg"
-                        alt="Spatial distribution of audio equipment across two rooms">
-                    <figcaption>Spatial Plan</figcaption>
-                </figure>
-
-                <figure>
-                    <img src="assets/portfolio/01-multi-room-audio/signal-flow.svg"
-                        alt="Audio system signal-flow diagram">
-                    <figcaption>Signal Flow</figcaption>
-                </figure>
-
-            </div>
-
-        </article>
+        <footer class="portfolio-footer">
+            <a href="availability.html">Availability Request</a>
+            <a href="mailto:etienne.mason@gmail.com">Contact</a>
+        </footer>
 
     </main>
+
+    <script>
+        const caseList = document.getElementById("portfolio-cases");
+        const caseIndex = document.getElementById("portfolio-index");
+        const status = document.getElementById("portfolio-status");
+
+        function element(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text != null) node.textContent = text;
+            return node;
+        }
+
+        function formatDate(date) {
+            const complete = /^\d{4}-\d{2}-\d{2}$/.test(date);
+            const month = /^\d{4}-\d{2}$/.test(date);
+            if (!complete && !month) return date;
+            const value = new Date((complete ? date : date + "-01") + "T00:00:00Z");
+            if (Number.isNaN(value.getTime())) return date;
+            return new Intl.DateTimeFormat("en-GB", {
+                timeZone: "UTC", year: "numeric", month: "short",
+                ...(complete ? { day: "numeric" } : {})
+            }).format(value);
+        }
+
+        function renderCase(item) {
+            const article = element("article", "case-study");
+            article.id = item.id;
+            const title = element("header", "case-study-title");
+            title.append(element("h2", "", item.title));
+            if (item.date) {
+                const time = element("time", "", formatDate(item.date));
+                time.dateTime = item.date;
+                title.append(time);
+            }
+            article.append(title);
+
+            const sections = element("div", "case-study-header");
+            for (const [key, label] of [["goal", "GOAL"], ["process", "PROCESS"], ["outcome", "OUTCOME"]]) {
+                if (!item[key]) continue;
+                const section = element("div", "case-study-" + key);
+                section.append(element("h3", "", label), element("p", "", item[key]));
+                sections.append(section);
+            }
+            if (sections.childElementCount) article.append(sections);
+
+            if (Array.isArray(item.diagrams) && item.diagrams.length) {
+                const visuals = element("div", "case-study-visuals");
+                if (item.diagrams.length === 1) visuals.classList.add("single-diagram");
+                for (const diagram of item.diagrams) {
+                    const figure = element("figure");
+                    const img = element("img");
+                    img.src = diagram.src;
+                    img.alt = diagram.alt || diagram.caption || "";
+                    if (diagram.width && diagram.height) {
+                        img.width = diagram.width;
+                        img.height = diagram.height;
+                    }
+                    img.loading = "lazy";
+                    figure.append(img);
+                    if (diagram.caption) figure.append(element("figcaption", "", diagram.caption));
+                    visuals.append(figure);
+                }
+                article.append(visuals);
+            }
+            return article;
+        }
+
+        fetch("data/portfolio.json")
+            .then(response => {
+                if (!response.ok) throw new Error("Portfolio data unavailable");
+                return response.json();
+            })
+            .then(items => {
+                if (!Array.isArray(items)) throw new Error("Invalid portfolio data");
+                const cases = document.createDocumentFragment();
+                const index = document.createDocumentFragment();
+                const ids = new Set();
+                for (const item of items) {
+                    if (!item.id || !item.title || ids.has(item.id)) continue;
+                    ids.add(item.id);
+                    cases.append(renderCase(item));
+                    const link = element("a", "", item.title);
+                    link.href = "#" + encodeURIComponent(item.id);
+                    index.append(link);
+                }
+                caseList.replaceChildren(cases);
+                caseIndex.replaceChildren(index);
+                caseIndex.hidden = ids.size < 2;
+                status.hidden = ids.size > 0;
+                if (!ids.size) status.textContent = "No case studies available.";
+                if (location.hash) {
+                    let id = location.hash.slice(1);
+                    try { id = decodeURIComponent(id); } catch {}
+                    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                status.textContent = "Portfolio unavailable. Please try again or contact me.";
+                status.hidden = false;
+            })
+            .finally(() => caseList.setAttribute("aria-busy", "false"));
+    </script>
 
 </body>
 

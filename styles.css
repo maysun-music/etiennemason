@@ -861,14 +861,11 @@ PORTFOLIO STYLES
 /* Heading */
 
 .portfolio-heading {
-  display: grid;
-  grid-template-columns: var(--portfolio-columns);
-  align-items: baseline;
-  gap: var(--portfolio-gap);
+  margin-bottom: 24px;
 }
 
 .portfolio-page h1,
-.portfolio-heading h2 {
+.case-study-title h2 {
   font-family: Helvetica, Arial, sans-serif;
   font-size: 28px;
   font-weight: 400;
@@ -881,19 +878,61 @@ PORTFOLIO STYLES
   text-align: left;
 }
 
-.portfolio-heading h2 {
-  text-align: right;
+/* Case study index */
+
+.portfolio-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 36px;
+  font-size: 13px;
+}
+
+.portfolio-index[hidden] {
+  display: none;
+}
+
+.portfolio-index a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.portfolio-index a:hover,
+.portfolio-index a:focus-visible {
+  text-decoration: underline;
+}
+
+#portfolio-status {
+  font-size: 14px;
 }
 
 /* Case study */
 
 .case-study {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid #000;
+  scroll-margin-top: 24px;
+}
+
+.case-study + .case-study {
+  margin-top: 80px;
+}
+
+.case-study-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  width: 100%;
+  margin: 0 0 12px;
+}
+
+.case-study-title time {
+  flex: 0 0 auto;
+  font-size: 14px;
 }
 
 .case-study-header {
+  border-top: 1px solid #000;
+  padding-top: 16px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
@@ -934,7 +973,7 @@ PORTFOLIO STYLES
   align-items: start;
   gap: var(--portfolio-gap);
 
-  margin-top: 90px;
+  margin-top: 64px;
 }
 
 .case-study-visuals figure {
@@ -964,6 +1003,14 @@ PORTFOLIO STYLES
   max-width: 600px;
 }
 
+.case-study-visuals.single-diagram {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.case-study-visuals.single-diagram img {
+  max-width: 520px;
+}
+
 /* Captions above diagrams */
 
 .case-study-visuals figcaption {
@@ -973,6 +1020,27 @@ PORTFOLIO STYLES
   font-size: 14px;
   line-height: 1.2;
   text-align: center;
+}
+
+.portfolio-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px 24px;
+  margin-top: 64px;
+  padding-top: 12px;
+  border-top: 1px solid #000;
+  font-size: 13px;
+}
+
+.portfolio-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.portfolio-footer a:hover,
+.portfolio-footer a:focus-visible {
+  text-decoration: underline;
 }
 
 /* Mobile */
@@ -987,15 +1055,38 @@ PORTFOLIO STYLES
   }
 
   .portfolio-heading {
-    gap: 12px;
+    margin-bottom: 24px;
   }
 
   .portfolio-page h1 {
     font-size: 22px;
   }
 
-  .portfolio-heading h2 {
+  .portfolio-index {
+    gap: 10px 16px;
+    margin-bottom: 28px;
+  }
+
+  .case-study + .case-study {
+    margin-top: 64px;
+  }
+
+  .case-study-title {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .case-study-title h2 {
     font-size: 28px;
+  }
+
+  .case-study-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .case-study-header h3 {
+    margin-bottom: 8px;
   }
 
   .case-study-visuals {
