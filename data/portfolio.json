@@ -45,11 +45,11 @@
   },
   {
     "id": "av-systems-optimization",
-    "title": "Office Presentation Space Optimization",
+    "title": "Office Presentation Space",
     "date": "2026-11",
-    "goal": "Optimize sound coverage, address feedback issues and establish a reliable audio system using the equipment already available on site.",
-    "process": "I inventoried and documented the existing equipment, designed the signal routing and configured the system for distributed mono playback. I developed a technical cheat sheet, dedicated audio operating instructions and recallable mixer templates for wireless control.",
-    "outcome": "A unified four-speaker system supporting presentations and music playback, with documented routing, reference levels, recall procedures and operating guidelines for repeated use.",
+    "goal": "Convert office room into a presentation space. Optimize sound coverage, address feedback issues and establish a reliable audio system using the equipment already available on site.",
+    "process": "I inventoried and documented the existing equipment, designed the signal routing and configured the system for distributed audio playback. I developed a technical cheat sheet, dedicated audio operating instructions and recallable mixer templates for wireless control.",
+    "outcome": "A four-speaker system supporting presentations, DJ-ing and computer playback, with documented routing, reference levels, recall procedures and operating guidelines for repeated use.",
     "diagrams": [
       {
         "src": "assets/portfolio/diagrams/f_floor-plan.svg",
